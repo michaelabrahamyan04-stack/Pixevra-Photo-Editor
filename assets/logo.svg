@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="pixevra-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="10" fill="#12151d"/>
+  <polygon points="24 4.5 42.6 14.6 42.6 33.4 24 43.5 5.4 33.4 5.4 14.6" fill="none" stroke="url(#pixevra-grad)" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="24 11.5 37 20.2 37 33.3 24 42 11 33.3 11 20.2" fill="none" stroke="url(#pixevra-grad)" stroke-width="1.4" opacity=".5"/>
+  <circle cx="24" cy="24" r="4.4" fill="url(#pixevra-grad)"/>
+</svg>

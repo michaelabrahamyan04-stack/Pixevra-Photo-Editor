@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixevra — Professional Photo Editor</title>
+  <meta name="description" content="Pixevra is a professional browser-based photo editor. Edit, layer, filter and export images entirely in your browser.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== TOP MENU BAR ===================== -->
+  <header id="menubar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <polygon points="24 3 43.4 13.5 43.4 34.5 24 45 4.6 34.5 4.6 13.5" fill="none" stroke="url(#brand-grad)" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="24 10.5 37.5 19.5 37.5 33.3 24 42.3 10.5 33.3 10.5 19.5" fill="none" stroke="url(#brand-grad)" stroke-width="1.4" opacity=".5"/>
+        <circle cx="24" cy="24" r="4.2" fill="url(#brand-grad)"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">PIXEVRA</span>
+        <span class="brand-tag">Professional Photo Editor</span>
+      </div>
+    </div>
+
+    <nav id="menu-nav" role="menubar">
+      <div class="menu" data-menu="file">
+        <button class="menu-title" type="button">File</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="new">New Project…<span class="kbd">Ctrl+N</span></button>
+          <button class="menu-item" type="button" data-action="open">Open…<span class="kbd">Ctrl+O</span></button>
+          <button class="menu-item" type="button" data-action="place">Place Image…<span class="kbd">Ctrl+Shift+P</span></button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="save">Save Project…<span class="kbd">Ctrl+S</span></button>
+          <button class="menu-item" type="button" data-action="export-png">Export as PNG…<span class="kbd">Ctrl+Shift+E</span></button>
+          <button class="menu-item" type="button" data-action="export-jpeg">Export as JPEG…</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu="edit">
+        <button class="menu-title" type="button">Edit</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="undo">Undo<span class="kbd">Ctrl+Z</span></button>
+          <button class="menu-item" type="button" data-action="redo">Redo<span class="kbd">Ctrl+Y</span></button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="copy-layer">Copy Layer<span class="kbd">Ctrl+C</span></button>
+          <button class="menu-item" type="button" data-action="paste-layer">Paste Layer<span class="kbd">Ctrl+V</span></button>
+          <button class="menu-item" type="button" data-action="duplicate-layer">Duplicate Layer<span class="kbd">Ctrl+J</span></button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="delete-layer">Delete Layer</button>
+          <button class="menu-item" type="button" data-action="clear-layer">Clear Layer Content</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu="image">
+        <button class="menu-title" type="button">Image</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="image-size">Image Size…</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="flip-h">Flip Horizontal</button>
+          <button class="menu-item" type="button" data-action="flip-v">Flip Vertical</button>
+          <button class="menu-item" type="button" data-action="rotate-cw">Rotate 90° Clockwise</button>
+          <button class="menu-item" type="button" data-action="rotate-ccw">Rotate 90° Counter-Clockwise</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu="layer">
+        <button class="menu-title" type="button">Layer</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="new-layer">New Layer<span class="kbd">Ctrl+Shift+N</span></button>
+          <button class="menu-item" type="button" data-action="duplicate-layer">Duplicate Layer<span class="kbd">Ctrl+J</span></button>
+          <button class="menu-item" type="button" data-action="delete-layer">Delete Layer</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="merge-down">Merge Down<span class="kbd">Ctrl+E</span></button>
+          <button class="menu-item" type="button" data-action="flatten">Flatten Image</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu="select">
+        <button class="menu-title" type="button">Select</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="select-all">Select All<span class="kbd">Ctrl+A</span></button>
+          <button class="menu-item" type="button" data-action="deselect">Deselect<span class="kbd">Esc</span></button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu="filter">
+        <button class="menu-title" type="button">Filter</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="brightness">Brightness…</button>
+          <button class="menu-item" type="button" data-action="contrast">Contrast…</button>
+          <button class="menu-item" type="button" data-action="saturation">Saturation…</button>
+          <button class="menu-item" type="button" data-action="blur">Blur…</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="invert">Invert</button>
+          <button class="menu-item" type="button" data-action="grayscale">Grayscale</button>
+          <button class="menu-item" type="button" data-action="sepia">Sepia</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="reset-adjust">Reset Adjustments</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu="view">
+        <button class="menu-title" type="button">View</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="zoom-in">Zoom In<span class="kbd">Ctrl++</span></button>
+          <button class="menu-item" type="button" data-action="zoom-out">Zoom Out<span class="kbd">Ctrl+-</span></button>
+          <button class="menu-item" type="button" data-action="zoom-fit">Fit to Window<span class="kbd">Ctrl+0</span></button>
+          <button class="menu-item" type="button" data-action="zoom-100">Actual Size<span class="kbd">Ctrl+1</span></button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" data-action="toggle-grid">Toggle Grid<span class="kbd">Ctrl+'</span></button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu="help">
+        <button class="menu-title" type="button">Help</button>
+        <div class="menu-dropdown">
+          <button class="menu-item" type="button" data-action="about">About Pixevra</button>
+          <button class="menu-item" type="button" data-action="shortcuts">Keyboard Shortcuts</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menubar-right">
+      <span class="version-chip">v1.0</span>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN AREA ===================== -->
+  <div id="main">
+
+    <!-- Left vertical toolbar -->
+    <div id="toolbar">
+      <button class="tool-btn active" data-tool="move" title="Move (V)">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-2.4 2.4M12 3l2.4 2.4M12 21l-2.4-2.4M12 21l2.4-2.4M3 12l2.4-2.4M3 12l2.4 2.4M21 12l-2.4-2.4M21 12l-2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="brush" title="Brush (B)">
+        <svg viewBox="0 0 24 24"><path d="M17.2 3.4l3.4 3.4-9.9 9.9a2.6 2.6 0 0 1-1.84.76H7.5l-4.5 4.5-1-1 4.5-4.5v-1.36a2.6 2.6 0 0 1 .76-1.84l9.94-9.86z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 5.1l3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 18.5l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="eraser" title="Eraser (E)">
+        <svg viewBox="0 0 24 24"><path d="M4.6 14.4l7.2 7.2a2 2 0 0 0 2.8 0l4.6-4.6-6-6-8.6 3.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 2.4l8.6 8.6-2.8 2.8-8.6-8.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" data-tool="crop" title="Crop (C)">
+        <svg viewBox="0 0 24 24"><path d="M6 2v12a4 4 0 0 0 4 4h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 6h12a4 4 0 0 1 4 4v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="text" title="Text (T)">
+        <svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M8.5 20h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="shape" title="Shape (R / O)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" data-tool="eyedropper" title="Eyedropper (I)">
+        <svg viewBox="0 0 24 24"><path d="M15.2 3.6l5.2 5.2-9.2 9.2H6.4v-4.8l8.8-9.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.2 5.6l5.2 5.2M6.4 14.8l-3.2 3.2M3.2 18l1 1M5.2 20l1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="hand" title="Hand (H)">
+        <svg viewBox="0 0 24 24"><path d="M9 11.5V7a1.5 1.5 0 0 1 3 0v4.5M12 11V5.8a1.5 1.5 0 0 1 3 0V11M15 11V8a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-1.2c-2.6 0-4.7-1.4-5.8-3.6L3.6 13a1.6 1.6 0 0 1 2.6-1.8L8 13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="zoom" title="Zoom (Z)">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Central canvas -->
+    <div id="viewport-wrap">
+      <canvas id="viewport"></canvas>
+      <div id="drop-overlay" class="hidden">
+        <div class="drop-box">
+          <svg viewBox="0 0 48 48"><path d="M24 32V10M24 10l-8 8M24 10l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 28v6a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <p><strong>Drop to open</strong></p>
+          <p class="dim">Images or .pixevra project files</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right sidebar -->
+    <aside id="sidebar">
+      <div class="tabs">
+        <button class="tab-btn active" type="button" data-tab="layers">Layers</button>
+        <button class="tab-btn" type="button" data-tab="history">History</button>
+        <button class="tab-btn" type="button" data-tab="properties">Properties</button>
+      </div>
+
+      <!-- Layers panel -->
+      <div id="tab-layers" class="tab-panel active">
+        <div class="panel-toolbar">
+          <button id="btn-layer-new" class="btn small" title="New Layer (Ctrl+Shift+N)">＋ New</button>
+          <span class="spacer"></span>
+          <button id="btn-layer-dup" class="btn icon" title="Duplicate Layer (Ctrl+J)">
+            <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 16V6a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-layer-del" class="btn icon danger" title="Delete Layer">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-layer-up" class="btn icon" title="Move Layer Up">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5M12 5l-5 5M12 5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="btn-layer-down" class="btn icon" title="Move Layer Down">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M12 19l-5-5M12 19l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="layer-opacity-row">
+          <label for="layer-opacity">Opacity</label>
+          <input id="layer-opacity" type="range" min="0" max="100" value="100">
+          <span id="layer-opacity-val">100%</span>
+        </div>
+        <div id="layer-list"></div>
+      </div>
+
+      <!-- History panel -->
+      <div id="tab-history" class="tab-panel">
+        <div id="history-list"></div>
+      </div>
+
+      <!-- Properties panel -->
+      <div id="tab-properties" class="tab-panel">
+        <section class="prop-section">
+          <h3>Tool Options</h3>
+          <div id="tool-options"></div>
+        </section>
+        <section class="prop-section">
+          <h3>Adjustments
+            <button id="btn-reset-adjust" class="btn tiny" type="button" title="Reset adjustments to neutral">Reset</button>
+          </h3>
+          <div class="slider-row"><label for="adj-brightness">Brightness</label><input id="adj-brightness" type="range" min="10" max="200" value="100"><span id="adj-brightness-val" class="slider-val">100</span></div>
+          <div class="slider-row"><label for="adj-contrast">Contrast</label><input id="adj-contrast" type="range" min="0" max="200" value="100"><span id="adj-contrast-val" class="slider-val">100</span></div>
+          <div class="slider-row"><label for="adj-saturation">Saturation</label><input id="adj-saturation" type="range" min="0" max="200" value="100"><span id="adj-saturation-val" class="slider-val">100</span></div>
+          <div class="slider-row"><label for="adj-blur">Blur</label><input id="adj-blur" type="range" min="0" max="20" value="0"><span id="adj-blur-val" class="slider-val">0</span></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================== STATUS BAR ===================== -->
+  <footer id="statusbar">
+    <span id="status-tool">Move</span>
+    <div class="zoom-controls">
+      <button id="zoom-out" class="btn icon" title="Zoom Out (Ctrl+-)">
+        <svg viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="zoom-level" class="zoom-level" title="Click to set zoom level">100%</button>
+      <button id="zoom-in" class="btn icon" title="Zoom In (Ctrl++)">
+        <svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="zoom-fit" class="btn small" title="Fit to Window (Ctrl+0)">Fit</button>
+    </div>
+    <div class="status-right">
+      <span id="status-cursor"></span>
+      <span id="status-info"></span>
+    </div>
+  </footer>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="file-open" accept="image/*,.pixevra,.json" hidden>
+  <input type="file" id="file-place" accept="image/*" hidden>
+
+  <!-- Modal + toast roots -->
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
